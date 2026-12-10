@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'model' => \DgFuadmhnr\BilingualCategories\Models\Category::class,
+
     'table_name' => 'categories',
 
     'navigation' => [

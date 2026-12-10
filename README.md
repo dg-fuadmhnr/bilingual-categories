@@ -22,12 +22,13 @@ composer require dg-fuadmhnr/bilingual-categories
 
 *(This automatically installs `dg-fuadmhnr/bilingual-core`.)*
 
-### 2. Publish and run migrations
+### 2. Run the Installer
 
 ```bash
-php artisan vendor:publish --tag="bilingual-categories-migrations"
-php artisan migrate
+php artisan bilingual-categories:install
 ```
+
+*(This publishes the migration, prompts to run `php artisan migrate`, and optionally runs `php artisan shield:generate --all`.)*
 
 ### 3. Register the Filament Plugin
 

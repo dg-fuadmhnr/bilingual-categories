@@ -22,6 +22,11 @@ class CategoryResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    public static function getModel(): string
+    {
+        return config('bilingual-categories.model', static::$model);
+    }
+
     public static function getNavigationIcon(): string|BackedEnum|null
     {
         return CategoriesPlugin::get()->getNavigationIcon() ?? Heroicon::OutlinedTag;
