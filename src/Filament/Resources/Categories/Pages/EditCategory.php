@@ -39,12 +39,12 @@ class EditCategory extends EditRecord
             ->label(__('bilingual-categories::category.actions.translate'))
             ->icon('heroicon-o-language')
             ->color('success')
-            ->visible(fn () => $this->canCreateTranslation())
+            ->visible(fn () => $this->record->isParentCategory() && ! $this->record->hasTranslation())
             ->requiresConfirmation()
             ->modalHeading(__('bilingual-categories::category.actions.translate_modal_heading'))
             ->modalDescription(__('bilingual-categories::category.actions.translate_modal_description'))
             ->action(function () {
-                $secondaryCategory = $this->createSecondaryTranslation();
+                $secondaryCategory = $this->record->createSecondaryTranslation();
 
                 Notification::make()
                     ->title(__('bilingual-categories::category.notifications.translated_title'))
@@ -64,38 +64,5 @@ class EditCategory extends EditRecord
             ->color('gray')
             ->visible(fn () => $this->record->isChildCategory())
             ->url(fn () => CategoryResource::getUrl('edit', ['record' => $this->record->parent]));
-    }
-
-    protected function canCreateTranslation(): bool
-    {
-        return $this->record->isParentCategory()
-            && ! $this->record->translation(Category::secondaryLocale());
-    }
-
-    protected function createSecondaryTranslation(): Category
-    {
-        $secondaryLocale = Category::secondaryLocale();
-
-        return Category::create([
-            'name' => $this->record->name.' ('.strtoupper($secondaryLocale).')',
-            'slug' => $this->generateUniqueSlug($secondaryLocale),
-            'language' => $secondaryLocale,
-            'parent_id' => $this->record->id,
-            'description' => $this->record->description,
-        ]);
-    }
-
-    protected function generateUniqueSlug(string $locale): string
-    {
-        $baseSlug = $this->record->slug.'-'.$locale;
-        $slug = $baseSlug;
-        $counter = 1;
-
-        while (Category::where('slug', $slug)->where('language', $locale)->exists()) {
-            $slug = $baseSlug.'-'.$counter;
-            $counter++;
-        }
-
-        return $slug;
     }
 }

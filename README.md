@@ -84,16 +84,14 @@ php artisan vendor:publish --tag="bilingual-categories-translations"
 ```php
 use DgFuadmhnr\BilingualCategories\Models\Category;
 
-// Fetch all primary (Indonesian) categories
+// Fetch all primary (Indonesian) categories with eager-loaded translations
 $categories = Category::query()
-    ->where('language', Category::defaultLocale())
-    ->whereNull('parent_id')
+    ->forLocale('id')
+    ->withTranslation()
     ->get();
 
 // Find a category by slug & locale, then get its translation
-$category = Category::where('slug', 'berita')
-    ->where('language', 'id')
-    ->first();
+$category = Category::forLocale('id')->where('slug', 'berita')->first();
 
 $englishCategory = $category?->translation('en');
 ```

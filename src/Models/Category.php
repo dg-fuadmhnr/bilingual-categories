@@ -33,4 +33,17 @@ class Category extends Model
     {
         return $this->isChildRecord();
     }
+
+    public function createSecondaryTranslation(): static
+    {
+        $secondaryLocale = static::secondaryLocale();
+
+        return static::create([
+            'name' => $this->name.' ('.strtoupper($secondaryLocale).')',
+            'slug' => $this->generateUniqueTranslationSlug($secondaryLocale),
+            'language' => $secondaryLocale,
+            'parent_id' => $this->id,
+            'description' => $this->description,
+        ]);
+    }
 }
